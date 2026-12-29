@@ -1,0 +1,6 @@
+# Environmental Variable File
+node_modules/
+.env
+dist/
+.DS_Store
+server/samples/

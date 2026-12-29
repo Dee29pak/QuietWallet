@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* Lets Tailwind know "dark" means: the <html> element has class="dark" */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f5f5f7;
+  --foreground: #14161a;
+  --card: #ffffff;
+  --muted: #eef0f3;
+  --muted-foreground: #5f6673;
+  --border: #e4e6eb;
+  --input: #d5d9e0;
+  --ring: #f97316;
+  --primary: #d9480f;
+  --primary-foreground: #ffffff;
+  --primary-soft: #fff0e5;
+  --success: #15803d;
+  --success-soft: #e8f7ee;
+  --danger: #dc2626;
+  --danger-soft: #fdecec;
+  color-scheme: light;
+}
+
+/* Dark theme values: same names, different colors */
+.dark {
+  --background: #0d0f13;
+  --foreground: #f2f3f5;
+  --card: #16191f;
+  --muted: #1f232b;
+  --muted-foreground: #9aa2b1;
+  --border: #262b34;
+  --input: #323843;
+  --ring: #f97316;
+  --primary: #f97316;
+  --primary-foreground: #1c1208;
+  --primary-soft: #2b1a0e;
+  --success: #4ade80;
+  --success-soft: #12281b;
+  --danger: #f87171;
+  --danger-soft: #2c1517;
+  color-scheme: dark;
+}
+
+/* Turns each variable into Tailwind classes: bg-card, text-primary, ... */
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}
+
+/* Reusable looks, so we don't repeat long class lists in every file */
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-card p-5 shadow-sm;
+  }
+  .field {
+    @apply w-full rounded-xl border border-input bg-card px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-50;
+  }
+}
