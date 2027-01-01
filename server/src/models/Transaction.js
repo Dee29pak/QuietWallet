@@ -60,7 +60,7 @@ const transactionSchema = new mongoose.Schema({
     },
     source: {
         type: String,
-        enum: ["manual", "csv", "pdf"],
+        enum: ["manual", "csv", "excel", "pdf"],
         default: "manual",
     },
     importBatchId: {
@@ -68,6 +68,9 @@ const transactionSchema = new mongoose.Schema({
         type: String,
         default: null,
     },
+    hash: {
+        type: String, // fingerprint, only set on imported rows
+    }
 }, {timestamps: true});
 
 
@@ -76,5 +79,12 @@ transactionSchema.index({userId: 1, date: -1});
 
 // Speeds up "this user's food transactions, newest first"
 transactionSchema.index({userId: 1, category: 1, date: -1});
+
+// The same fingerprint can't be saved twice for one user.
+// "partial" means only rows that HAVE a hash are checked, so manual entries are unaffected.
+transactionSchema.index(
+    {userId: 1, hash: 1},
+    {unique: true, partialFilterExpression: {hash: {$type: "string"}}}
+);
 
 export default mongoose.model("Transaction", transactionSchema);
